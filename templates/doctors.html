@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Doctors | HealthHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #173b70;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .notice {
+            background: #eaf4ff;
+            border-left: 4px solid #1765b1;
+            padding: 15px;
+            border-radius: 7px;
+            margin-bottom: 25px;
+            color: #334155;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .doctor-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doctor-card h3 {
+            color: #173b70;
+            margin-bottom: 12px;
+        }
+
+        .doctor-card p {
+            margin: 9px 0;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .specialization {
+            color: #1765b1 !important;
+            font-weight: bold;
+        }
+
+        .designation {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .profile-link {
+            display: block;
+            text-align: center;
+            color: #1765b1;
+            text-decoration: none;
+            border: 1px solid #1765b1;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .profile-link:hover {
+            background: #eaf4ff;
+        }
+
+        .book-btn {
+            display: block;
+            text-align: center;
+            background: #1765b1;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .book-btn:hover {
+            background: #104b87;
+        }
+
+        .disclaimer {
+            color: #777;
+            font-size: 13px;
+            margin-top: 25px;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #1765b1;
+            text-decoration: none;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            color: #777;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 800px) {
+            .doctor-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            body {
+                padding: 15px;
+            }
+
+            .doctor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Find Doctors</h1>
+
+    <p class="subtitle">
+        Explore faculty information published by AIIMS Madurai.
+    </p>
+
+    <div class="notice">
+        <strong>Official Information:</strong>
+        Doctor names and designations are based on the AIIMS Madurai
+        official faculty listing. This page does not confirm current
+        clinical availability or OPD timings. Please contact the
+        institution for current consultation information.
+    </div>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="Search doctor name or specialization..."
+        onkeyup="searchDoctors()"
+    >
+
+    <div class="doctor-grid" id="doctorGrid">
+
+        <!-- Doctor 1 -->
+
+        <div class="doctor-card">
+
+            <h3>Dr. Manuj Kumar Sarkar</h3>
+
+            <span class="designation">Professor and Head</span>
+
+            <p class="specialization">General Medicine</p>
+
+            <p><strong>Institution:</strong> AIIMS Madurai</p>
+
+            <a class="profile-link"
+               href="https://aiimsmadurai.edu.in/dr.manuj.php"
+               target="_blank" rel="noopener noreferrer">
+                View Official Profile →
+            </a>
+
+            <a href="{{ url_for('book_appointment', doctor='Dr. Manuj Kumar Sarkar', specialization='General Medicine', hospital='AIIMS Madurai') }}"
+               class="book-btn">
+                Request Appointment →
+            </a>
+
+        </div>
+
+        <!-- Doctor 2 -->
+
+        <div class="doctor-card">
+
+            <h3>Dr. Sabu Augustine</h3>
+
+            <span class="designation">Associate Professor</span>
+
+            <p class="specialization">General Medicine</p>
+
+            <p><strong>Institution:</strong> AIIMS Madurai</p>
+
+            <a class="profile-link"
+               href="https://aiimsmadurai.edu.in/facultymedicine.php"
+               target="_blank" rel="noopener noreferrer">
+                View Official Faculty List →
+            </a>
+
+            <a href="{{ url_for('book_appointment', doctor='Dr. Sabu Augustine', specialization='General Medicine', hospital='AIIMS Madurai') }}"
+               class="book-btn">
+                Request Appointment →
+            </a>
+
+        </div>
+
+        <!-- Doctor 3 -->
+
+        <div class="doctor-card">
+
+            <h3>Dr. Deepa M</h3>
+
+            <span class="designation">Assistant Professor</span>
+
+            <p class="specialization">General Medicine</p>
+
+            <p><strong>Institution:</strong> AIIMS Madurai</p>
+
+            <a class="profile-link"
+               href="https://aiimsmadurai.edu.in/facultymedicine.php"
+               target="_blank" rel="noopener noreferrer">
+                View Official Faculty List →
+            </a>
+
+            <a href="{{ url_for('book_appointment', doctor='Dr. Deepa M', specialization='General Medicine', hospital='AIIMS Madurai') }}"
+               class="book-btn">
+                Request Appointment →
+            </a>
+
+        </div>
+
+        <!-- Doctor 4 -->
+
+        <div class="doctor-card">
+
+            <h3>Dr. Bibin George</h3>
+
+            <span class="designation">Assistant Professor</span>
+
+            <p class="specialization">General Medicine</p>
+
+            <p><strong>Institution:</strong> AIIMS Madurai</p>
+
+            <a class="profile-link"
+               href="https://aiimsmadurai.edu.in/facultymedicine.php"
+               target="_blank" rel="noopener noreferrer">
+                View Official Faculty List →
+            </a>
+
+            <a href="{{ url_for('book_appointment', doctor='Dr. Bibin George', specialization='General Medicine', hospital='AIIMS Madurai') }}"
+               class="book-btn">
+                Request Appointment →
+            </a>
+
+        </div>
+
+        <!-- Doctor 5 -->
+
+        <div class="doctor-card">
+
+            <h3>Dr. Konnepati Sushma</h3>
+
+            <span class="designation">Assistant Professor</span>
+
+            <p class="specialization">General Medicine</p>
+
+            <p><strong>Institution:</strong> AIIMS Madurai</p>
+
+            <a class="profile-link"
+               href="https://aiimsmadurai.edu.in/facultymedicine.php"
+               target="_blank" rel="noopener noreferrer">
+                View Official Faculty List →
+            </a>
+
+            <a href="{{ url_for('book_appointment', doctor='Dr. Konnepati Sushma', specialization='General Medicine', hospital='AIIMS Madurai') }}"
+               class="book-btn">
+                Request Appointment →
+            </a>
+
+        </div>
+
+        <!-- Doctor 6 -->
+
+        <div class="doctor-card">
+
+            <h3>Dr. Bennett Philip A</h3>
+
+            <span class="designation">Assistant Professor</span>
+
+            <p class="specialization">General Medicine</p>
+
+            <p><strong>Institution:</strong> AIIMS Madurai</p>
+
+            <a class="profile-link"
+               href="https://aiimsmadurai.edu.in/facultymedicine.php"
+               target="_blank" rel="noopener noreferrer">
+                View Official Faculty List →
+            </a>
+
+            <a href="{{ url_for('book_appointment', doctor='Dr. Bennett Philip A', specialization='General Medicine', hospital='AIIMS Madurai') }}"
+               class="book-btn">
+                Request Appointment →
+            </a>
+
+        </div>
+
+    </div>
+
+    <div id="noResults">
+        No matching doctors found.
+    </div>
+
+    <p class="disclaimer">
+        <strong>Disclaimer:</strong>
+        Doctor information is reproduced from the AIIMS Madurai
+        official faculty listing. Faculty listing does not guarantee
+        current OPD availability or appointment acceptance.
+        HealthHub appointment requests are stored in this project
+        and are not sent to AIIMS Madurai.
+    </p>
+
+    <a href="/dashboard" class="back">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+<script>
+
+    function searchDoctors() {
+
+        const input = document
+            .getElementById("searchInput")
+            .value.toLowerCase();
+
+        const cards = document.querySelectorAll(".doctor-card");
+
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+
+            const cardText = card.textContent.toLowerCase();
+
+            if (cardText.includes(input)) {
+                card.style.display = "flex";
+                visibleCount++;
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Hospitals | HealthHub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f7fc;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: #102a43;
+        }
+
+        .navbar-brand, .nav-link {
+            color: white !important;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #123b63, #168aad);
+            color: white;
+            padding: 45px 20px;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .hospital-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 24px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            transition: 0.2s;
+        }
+
+        .hospital-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hospital-icon {
+            font-size: 35px;
+        }
+
+        .tag {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-block;
+        }
+
+        .government {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .private {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .notice {
+            background: #fff7ed;
+            border-left: 4px solid #f59e0b;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .count-box {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .specialty {
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .no-results {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/dashboard">
+            HealthHub
+        </a>
+
+        <a class="nav-link" href="/dashboard">
+            Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="fw-bold">Find Hospitals</h1>
+        <p class="mb-0">
+            Explore healthcare facilities across Tamil Nadu.
+        </p>
+    </div>
+</section>
+
+<div class="container py-4">
+
+    <div class="notice mb-4">
+        <strong>Dataset Information:</strong>
+        Hospital details are displayed from the supplied CSV dataset.
+        This dataset may contain outdated or incomplete entries.
+        Please verify the hospital's current services, address and
+        availability directly before visiting.
+        Listings are not independently verified by HealthHub.
+    </div>
+
+    <!-- SEARCH AND FILTERS -->
+
+    <div class="filter-box mb-4">
+
+        <h5 class="fw-bold mb-3">
+            Search Healthcare Facilities
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <label class="form-label">Hospital Name</label>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="form-control"
+                    placeholder="Search hospital name..."
+                >
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">District</label>
+
+                <select id="districtFilter" class="form-select">
+                    <option value="">All Districts</option>
+
+                    {% for district in hospitals | map(attribute='district') | select | unique | sort %}
+                    <option value="{{ district }}">
+                        {{ district }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Hospital Type</label>
+
+                <select id="typeFilter" class="form-select">
+                    <option value="">All Types</option>
+                    <option value="govt">Government</option>
+                    <option value="pvt">Private</option>
+                </select>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RESULTS COUNT -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h5 class="fw-bold mb-0">
+            Healthcare Facilities
+        </h5>
+
+        <div class="count-box">
+            Showing: <span id="resultCount">0</span>
+        </div>
+
+    </div>
+
+    <!-- HOSPITAL LIST -->
+
+    <div class="row g-4" id="hospitalList">
+
+        {% for hospital in hospitals %}
+
+        <div
+            class="col-md-6 col-lg-4 hospital-item"
+            data-name="{{ hospital.hospital_name | default('', true) | lower }}"
+            data-district="{{ hospital.district | default('', true) | lower }}"
+            data-type="{{ hospital.pvt_govt | default('', true) | lower }}"
+        >
+
+            <div class="hospital-card">
+
+                <div class="hospital-icon">🏥</div>
+
+                <h5 class="fw-bold mt-3">
+                    {{ hospital.hospital_name or 'Name not available' }}
+                </h5>
+
+                {% set facility_type = hospital.subentities | default('Healthcare Facility', true) %}
+                <span class="tag">
+                    {{ facility_type }}
+                </span>
+
+                {% if hospital.pvt_govt | lower == 'govt' %}
+
+                    <span class="tag government mt-2">
+                        Government
+                    </span>
+
+                {% elif hospital.pvt_govt | lower == 'pvt' %}
+
+                    <span class="tag private mt-2">
+                        Private
+                    </span>
+
+                {% endif %}
+
+                <p class="mt-3 mb-2">
+                    📍 <strong>District:</strong>
+                    {{ hospital.district or 'Not available' }}
+                </p>
+
+                <p class="small">
+                    <strong>Address:</strong><br>
+                    {{ hospital.address or 'Address not available in dataset' }}
+                </p>
+
+                <hr>
+
+                <p class="fw-bold mb-2">
+                    Available Specialties
+                </p>
+
+                <div class="specialty">
+
+                    {% set specialty_names = [
+                        ('cardiology', 'Cardiology'),
+                        ('dermatology', 'Dermatology'),
+                        ('neurology', 'Neurology'),
+                        ('orthopedics', 'Orthopedics'),
+                        ('nephrology', 'Nephrology'),
+                        ('general_medicine', 'General Medicine'),
+                        ('general_surgery', 'General Surgery'),
+                        ('gastroenterology', 'Gastroenterology'),
+                        ('paediatrics', 'Paediatrics'),
+                        ('psychiatry', 'Psychiatry'),
+                        ('pulmonology', 'Pulmonology'),
+                        ('ophthalmology_surgeries', 'Ophthalmology')
+                    ] %}
+
+                    {% set ns = namespace(found=false) %}
+
+                    {% for key, label in specialty_names %}
+
+                        {% if hospital[key] | default('false') | lower == 'true' %}
+
+                            <span class="badge text-bg-light mb-1">
+                                {{ label }}
+                            </span>
+
+                            {% set ns.found = true %}
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                    {% if not ns.found %}
+                        <span class="text-secondary">
+                            Specialty information not available
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <hr>
+
+                <p class="small text-secondary mb-0">
+                    Dataset ID:
+                    {{ hospital.entity_code or 'Not available' }}
+                </p>
+
+                <p class="small text-secondary mt-2 mb-0">
+                    Dataset record — verify details before visiting.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- NO RESULTS -->
+
+    <div class="no-results mt-4" id="noResults">
+
+        <div style="font-size: 40px;">🔍</div>
+
+        <h5 class="fw-bold mt-3">
+            No Facilities Found
+        </h5>
+
+        <p class="text-secondary">
+            Try another hospital name, district or hospital type.
+        </p>
+
+    </div>
+
+    <div class="text-center mt-5">
+
+        <a href="/dashboard" class="btn btn-primary px-4">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    const searchInput = document.getElementById("searchInput");
+    const districtFilter = document.getElementById("districtFilter");
+    const typeFilter = document.getElementById("typeFilter");
+
+    const hospitalItems = document.querySelectorAll(".hospital-item");
+
+    const resultCount = document.getElementById("resultCount");
+    const noResults = document.getElementById("noResults");
+
+    function filterHospitals() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const selectedDistrict = districtFilter.value.toLowerCase();
+        const selectedType = typeFilter.value.toLowerCase();
+
+        let count = 0;
+
+        hospitalItems.forEach(function(item) {
+
+            const name = item.dataset.name;
+            const district = item.dataset.district;
+            const type = item.dataset.type;
+
+            const matchesSearch = name.includes(searchValue);
+            const matchesDistrict =
+                selectedDistrict === "" || district === selectedDistrict;
+
+            const matchesType =
+                selectedType === "" || type === selectedType;
+
+            if (matchesSearch && matchesDistrict && matchesType) {
+
+                item.style.display = "";
+                count++;
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+        });
+
+        resultCount.textContent = count;
+
+        noResults.style.display = count === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterHospitals);
+    districtFilter.addEventListener("change", filterHospitals);
+    typeFilter.addEventListener("change", filterHospitals);
+
+    filterHospitals();
+
+</script>
+
+</body>
+</html>

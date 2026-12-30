@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub | My Health Records</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #17243a;
+        }
+
+        nav {
+            background: #102a56;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            font-size: 25px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            background: #168bd2;
+            padding: 10px 17px;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            background: #0e6eaa;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .heading {
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            color: #102a56;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .form-box,
+        .records-box {
+            background: white;
+            padding: 30px;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(20, 45, 80, 0.07);
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #102a56;
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6deea;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: #168bd2;
+            box-shadow: 0 0 0 3px rgba(22, 139, 210, 0.10);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            background: #168bd2;
+            color: white;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 22px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #102a56;
+        }
+
+        .record-card {
+            border: 1px solid #e2e8f0;
+            padding: 23px;
+            border-radius: 11px;
+            margin-bottom: 18px;
+            background: #ffffff;
+            transition: 0.3s;
+        }
+
+        .record-card:hover {
+            border-color: #168bd2;
+            box-shadow: 0 5px 15px rgba(20, 45, 80, 0.06);
+        }
+
+        .record-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 17px;
+        }
+
+        .record-card h3 {
+            color: #102a56;
+            font-size: 19px;
+        }
+
+        .record-date {
+            background: #e0f2fe;
+            color: #075985;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .record-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+
+        .detail {
+            background: #f8fafc;
+            padding: 13px;
+            border-radius: 7px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .detail span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .detail.full {
+            grid-column: 1 / -1;
+        }
+
+        .empty {
+            color: #64748b;
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .message {
+            padding: 13px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .back {
+            display: inline-block;
+            text-decoration: none;
+            color: #168bd2;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            color: #102a56;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            background: white;
+            margin-top: 40px;
+        }
+
+        @media(max-width: 650px) {
+            nav {
+                padding: 17px 5%;
+            }
+
+            .container {
+                width: 92%;
+                margin: 28px auto;
+            }
+
+            .form-box,
+            .records-box {
+                padding: 20px;
+            }
+
+            .form-grid,
+            .record-details {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full,
+            .detail.full {
+                grid-column: auto;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .nav-links a {
+                flex: 1;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>HealthHub</h2>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>My Health Records</h1>
+            <p>Welcome, {{ patient_name }}! Manage and review your personal medical history in one place.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="form-box">
+
+            <h2>Add New Health Record</h2>
+
+            <form method="POST" action="/health-records">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Record Title *</label>
+                        <input type="text" name="record_title"
+                               placeholder="Example: General Check-up" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Doctor Name *</label>
+                        <input type="text" name="doctor_name"
+                               placeholder="Enter doctor name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Diagnosis *</label>
+                        <input type="text" name="diagnosis"
+                               placeholder="Enter diagnosis" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Medicines</label>
+                        <input type="text" name="medicines"
+                               placeholder="Enter prescribed medicines">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Visit Date *</label>
+                        <input type="date" name="visit_date" id="visit_date" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label>Additional Notes</label>
+                        <textarea name="notes"
+                                  placeholder="Enter additional medical notes"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit">Save Health Record</button>
+
+            </form>
+
+        </div>
+
+        <div class="records-box">
+
+            <h2>Medical History</h2>
+
+            {% if records %}
+
+                {% for record in records %}
+
+                    <div class="record-card">
+
+                        <div class="record-title">
+                            <h3>{{ record.record_title }}</h3>
+                            <span class="record-date">
+                                {{ record.visit_date }}
+                            </span>
+                        </div>
+
+                        <div class="record-details">
+
+                            <div class="detail">
+                                <strong>Doctor Name</strong>
+                                <span>{{ record.doctor_name }}</span>
+                            </div>
+
+                            <div class="detail">
+                                <strong>Diagnosis</strong>
+                                <span>{{ record.diagnosis }}</span>
+                            </div>
+
+                            <div class="detail">
+                                <strong>Medicines</strong>
+                                <span>{{ record.medicines or 'Not specified' }}</span>
+                            </div>
+
+                            <div class="detail">
+                                <strong>Visit Date</strong>
+                                <span>{{ record.visit_date }}</span>
+                            </div>
+
+                            <div class="detail full">
+                                <strong>Additional Notes</strong>
+                                <span>{{ record.notes or 'No additional notes' }}</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty">
+                    <h3>No Health Records Yet</h3>
+                    <p>Your saved medical records will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <a href="/dashboard" class="back">← Back to Dashboard</a>
+
+    </div>
+
+    <footer>
+        © 2026 HealthHub. All Rights Reserved.
+    </footer>
+
+    <script>
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        document.getElementById("visit_date").max = localDate;
+    </script>
+
+</body>
+</html>

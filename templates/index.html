@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub | Healthcare Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f8fc;
+            color: #172b4d;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #1769aa;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #344563;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #168aad;
+        }
+
+        nav .nav-btn {
+            background: #1769aa;
+            color: white;
+            padding: 11px 19px;
+            border-radius: 7px;
+        }
+
+        nav .nav-btn:hover {
+            background: #0d4f83;
+            color: white;
+        }
+
+        /* 1. HOME - EXISTING LIGHT BLUE */
+
+        .hero {
+            padding: 100px 8%;
+            background: linear-gradient(120deg, #eaf4ff, #f7fbff);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .tag {
+            color: #168aad;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            color: #61728a;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 25px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            margin: 5px 8px 5px 0;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #0d4f83;
+            transform: translateY(-2px);
+        }
+
+        .hero-box {
+            background: white;
+            padding: 45px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(23,105,170,0.12);
+            min-width: 310px;
+        }
+
+        .hero-box .symbol {
+            font-size: 85px;
+            color: #168aad;
+        }
+
+        .hero-box h2 {
+            margin: 12px 0;
+            color: #172b4d;
+        }
+
+        .hero-box p {
+            color: #718096;
+            margin: 0;
+        }
+
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading span {
+            color: #168aad;
+            font-weight: bold;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .section-heading h2 {
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .section-heading p {
+            color: #718096;
+            line-height: 1.7;
+        }
+
+        /* 2. LOGIN PORTALS - WHITE */
+
+        .login-section {
+            background: #ffffff;
+        }
+
+        .login-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .login-card {
+            background: #f5f9fd;
+            border: 1px solid #e1eaf4;
+            border-radius: 16px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .login-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(23,105,170,0.10);
+        }
+
+        .login-icon {
+            font-size: 48px;
+            margin-bottom: 18px;
+        }
+
+        .login-card h3 {
+            font-size: 21px;
+            margin-bottom: 12px;
+        }
+
+        .login-card p {
+            color: #718096;
+            line-height: 1.7;
+            font-size: 14px;
+            min-height: 50px;
+        }
+
+        .login-card a {
+            display: inline-block;
+            margin-top: 22px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-card a:hover {
+            background: #0d4f83;
+        }
+
+        /* 3. ABOUT - LIGHT BLUE */
+
+        .about {
+            background: linear-gradient(120deg, #eaf4ff, #f7fbff);
+        }
+
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 55px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 36px;
+            line-height: 1.3;
+            color: #172b4d;
+            margin: 15px 0 20px;
+        }
+
+        .about-text p {
+            color: #718096;
+            line-height: 1.9;
+            margin-bottom: 15px;
+        }
+
+        .about-label {
+            color: #168aad;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            border: 1px solid #e4edf7;
+            transition: 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(23,105,170,0.09);
+        }
+
+        .about-card .icon {
+            font-size: 32px;
+            margin-bottom: 13px;
+        }
+
+        .about-card h3 {
+            font-size: 17px;
+            margin-bottom: 9px;
+        }
+
+        .about-card p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .about-card:last-child {
+            grid-column: 1 / -1;
+        }
+
+        /* 4. EXPLORE OUR SERVICES - WHITE */
+
+        .services-section {
+            background: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .service-box {
+            background: #f5f9fd;
+            padding: 22px 12px;
+            border: 1px solid #e1eaf4;
+            border-radius: 10px;
+            text-align: center;
+            text-decoration: none;
+            color: #172b4d;
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(23,105,170,0.10);
+            color: #1769aa;
+        }
+
+        .service-box .icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .service-box h3 {
+            font-size: 14px;
+        }
+
+        /* 5. HOW IT WORKS - LIGHT BLUE */
+
+        .how-section {
+            background: linear-gradient(120deg, #eaf4ff, #f7fbff);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .step {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 14px;
+            border: 1px solid #e1eaf4;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.04);
+        }
+
+        .step-number {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: #e0f2fe;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            font-weight: bold;
+            color: #168aad;
+        }
+
+        .step p {
+            color: #718096;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        /* 6. CONTACT - WHITE */
+
+        .contact {
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .contact-card {
+            max-width: 650px;
+            margin: auto;
+            background: #f5f9fd;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #e4edf7;
+        }
+
+        .contact-card p {
+            color: #718096;
+            margin: 15px 0;
+        }
+
+        .contact-email {
+            color: #1769aa;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #122b49;
+            color: white;
+            padding: 40px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #c5d2e0;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 900px) {
+            .login-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .hero {
+                padding: 70px 6%;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-box {
+                min-width: auto;
+                width: 100%;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .section-heading h2,
+            .about-text h2 {
+                font-size: 28px;
+            }
+
+            .steps,
+            .about-features,
+            .login-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-card:last-child {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✚ HealthHub</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#login-portals">Login Portals</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+
+        {% if session.get('patient_id') %}
+            <a href="/dashboard" class="nav-btn">Dashboard</a>
+            <a href="/logout">Logout</a>
+        {% endif %}
+    </nav>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <span class="tag">YOUR DIGITAL HEALTHCARE PARTNER</span>
+
+        <h1>Better Healthcare.<br>Better Living.</h1>
+
+        <p>
+            Discover a smarter way to access healthcare.
+            Connect with doctors, explore hospitals and manage
+            your healthcare journey in one place.
+        </p>
+
+        <a href="#login-portals" class="btn">Get Started →</a>
+        <a href="#about" class="btn">Discover More</a>
+    </div>
+
+    <div class="hero-box">
+        <div class="symbol">✚</div>
+        <h2>HealthHub</h2>
+        <p>Your health journey starts here.</p>
+    </div>
+
+</section>
+
+<!-- LOGIN PORTALS -->
+
+<section class="login-section" id="login-portals">
+
+    <div class="section-heading">
+        <span>WELCOME TO HEALTHHUB</span>
+        <h2>Choose Your Login Portal</h2>
+        <p>Select your role to continue to your account.</p>
+    </div>
+
+    <div class="login-grid">
+
+        <div class="login-card">
+            <div class="login-icon">👤</div>
+            <h3>Patient Login</h3>
+            <p>
+                Login to book appointments, manage health records
+                and track your appointment status.
+            </p>
+            <a href="/login">Patient Login →</a>
+        </div>
+
+        <div class="login-card">
+            <div class="login-icon">👨‍⚕️</div>
+            <h3>Doctor Login</h3>
+            <p>
+                Login to access your doctor dashboard and
+                manage patient appointment requests.
+            </p>
+            <a href="/doctor-login">Doctor Login →</a>
+        </div>
+
+        <div class="login-card">
+            <div class="login-icon">🏥</div>
+            <h3>Hospital Login</h3>
+            <p>
+                Login to view hospital appointment requests
+                and confirm or reject appointments.
+            </p>
+            <a href="/provider-login">Hospital Login →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="about-layout">
+
+        <div class="about-text">
+            <span class="about-label">ABOUT OUR PLATFORM</span>
+
+            <h2>Making Healthcare Easier, One Step at a Time.</h2>
+
+            <p>
+                HealthHub is an integrated digital healthcare
+                management platform designed to bring patients,
+                doctors and hospitals together.
+            </p>
+
+            <p>
+                Our platform provides a convenient way to explore
+                healthcare services, request appointments, maintain
+                personal health records and discover medical camp
+                information.
+            </p>
+
+            <p>
+                Our goal is to make essential healthcare information
+                and services easier to access through one platform.
+            </p>
+
+            <a href="#services" class="btn">Explore What We Offer →</a>
+        </div>
+
+        <div class="about-features">
+
+            <div class="about-card">
+                <div class="icon">👨‍⚕️</div>
+                <h3>Doctor Access</h3>
+                <p>Explore doctor profiles and medical specializations.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="icon">📅</div>
+                <h3>Easy Appointments</h3>
+                <p>Submit appointment requests and track their status.</p>
+            </div>
+
+            <div class="about-card">
+                <div class="icon">📋</div>
+                <h3>Health Management</h3>
+                <p>Keep your personal health records organized in one place.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EXPLORE OUR SERVICES -->
+
+<section class="services-section" id="services">
+
+    <div class="section-heading">
+        <span>WHAT WE PROVIDE</span>
+        <h2>Explore Our Services</h2>
+        <p>Access essential healthcare services through HealthHub.</p>
+    </div>
+
+    <div class="services-grid">
+
+        <a href="/doctors" class="service-box">
+            <div class="icon">👨‍⚕️</div>
+            <h3>Find Doctors</h3>
+        </a>
+
+        <a href="/hospitals" class="service-box">
+            <div class="icon">🏥</div>
+            <h3>Hospitals</h3>
+        </a>
+
+        <a href="/health-records" class="service-box">
+            <div class="icon">📋</div>
+            <h3>Health Records</h3>
+        </a>
+
+        <a href="/medical-camps" class="service-box">
+            <div class="icon">🩺</div>
+            <h3>Medical Camps</h3>
+        </a>
+
+        <a href="/track-appointments" class="service-box">
+            <div class="icon">📅</div>
+            <h3>Track Appointments</h3>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="how-section" id="how-it-works">
+
+    <div class="section-heading">
+        <span>SIMPLE PROCESS</span>
+        <h2>How HealthHub Works</h2>
+        <p>Start your healthcare journey in three simple steps.</p>
+    </div>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">01</div>
+            <h3>Create Account</h3>
+            <p>Register and create your patient account.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">02</div>
+            <h3>Explore Services</h3>
+            <p>Discover doctors, hospitals and healthcare services.</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">03</div>
+            <h3>Manage Healthcare</h3>
+            <p>Manage your appointments and health information.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-heading">
+        <span>GET IN TOUCH</span>
+        <h2>Let's Connect With You.</h2>
+        <p>Have questions about HealthHub? Reach out to us.</p>
+    </div>
+
+    <div class="contact-card">
+        <h3>Contact Information</h3>
+
+        <p>Email:
+            <span class="contact-email">support@healthhub.com</span>
+        </p>
+
+        <p>Platform: HealthHub Healthcare Management</p>
+
+        <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=support@healthhub.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn">
+            Email Us →
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <h2>✚ HealthHub</h2>
+    <p>Connecting patients, doctors and hospitals through smarter healthcare.</p>
+    <p>© 2026 HealthHub. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

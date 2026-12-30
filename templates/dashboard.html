@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthHub | Patient Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #172b4d;
+        }
+
+        /* Navbar */
+
+        header {
+            background: #102a43;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 27px;
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* Welcome Section */
+
+        .hero {
+            padding: 55px 7% 35px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+            color: #102a43;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Healthcare Services */
+
+        .services {
+            padding: 20px 7% 65px;
+        }
+
+        .services h2 {
+            font-size: 26px;
+            margin-bottom: 28px;
+            color: #102a43;
+        }
+
+        /* Card Layout */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #e7edf5;
+            box-shadow: 0 5px 18px rgba(20, 55, 100, 0.07);
+            transition: 0.3s ease;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(20, 55, 100, 0.12);
+        }
+
+        .emoji {
+            font-size: 38px;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            color: #102a56;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+            flex-grow: 1;
+        }
+
+        .card a {
+            display: inline-block;
+            background: #168bd2;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #126da8;
+        }
+
+        /* Footer */
+
+        footer {
+            background: #102a43;
+            color: #cbd5e1;
+            padding: 22px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <header>
+        <h2>HealthHub</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/my-appointments">My Appointments</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+
+    <!-- Welcome Section -->
+
+    <section class="hero">
+
+        <h1>
+            Welcome, {{ session.get('patient_name', 'Patient') }}!
+        </h1>
+
+        <p>
+            Your personal healthcare dashboard.
+            Manage your healthcare activities in one place.
+        </p>
+
+    </section>
+
+
+    <!-- Healthcare Services -->
+
+    <section class="services">
+
+        <h2>Your Healthcare Services</h2>
+
+        <div class="cards">
+
+            <!-- Find Doctors -->
+
+            <div class="card">
+
+                <div class="emoji">👨‍⚕️</div>
+
+                <h3>Find Doctors</h3>
+
+                <p>
+                    Explore doctor profiles, medical specializations
+                    and consultation details.
+                </p>
+
+                <a href="/doctors">
+                    Explore Doctors →
+                </a>
+
+            </div>
+
+
+            <!-- Book Appointment -->
+
+            <div class="card">
+
+                <div class="emoji">📅</div>
+
+                <h3>Book Appointment</h3>
+
+                <p>
+                    Book your healthcare appointment by entering
+                    doctor details and selecting your preferred date and time.
+                </p>
+
+                <a href="/book-appointment">
+                    Book Appointment →
+                </a>
+
+            </div>
+
+
+            <!-- Find Hospitals -->
+
+            <div class="card">
+
+                <div class="emoji">🏥</div>
+
+                <h3>Find Hospitals</h3>
+
+                <p>
+                    Explore the hospital directory and view
+                    available hospital information.
+                </p>
+
+                <a href="/hospitals">
+                    Explore Hospitals →
+                </a>
+
+            </div>
+
+
+            <!-- Health Records -->
+
+            <div class="card">
+
+                <div class="emoji">📋</div>
+
+                <h3>Health Records</h3>
+
+                <p>
+                    Add and manage your personal medical history,
+                    diagnosis and health records.
+                </p>
+
+                <a href="/health-records">
+                    View Health Records →
+                </a>
+
+            </div>
+
+
+            <!-- Medical Camps -->
+
+            <div class="card">
+
+                <div class="emoji">🩺</div>
+
+                <h3>Medical Camps</h3>
+
+                <p>
+                    Explore health awareness programmes
+                    and medical camp information.
+                </p>
+
+                <a href="/medical-camps">
+                    Explore Medical Camps →
+                </a>
+
+            </div>
+
+
+            <!-- Appointment Tracking -->
+
+            <div class="card">
+
+                <div class="emoji">📍</div>
+
+                <h3>Appointment Tracking</h3>
+
+                <p>
+                    Track your appointment details and
+                    check your current booking status.
+                </p>
+
+                <a href="/track-appointments">
+                    Track Appointment →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+        © 2026 HealthHub | Healthcare Management Platform
+    </footer>
+
+</body>
+</html>

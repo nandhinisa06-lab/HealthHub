@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard | HealthHub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5fb;
+            color: #26364a;
+        }
+
+        header {
+            background: #173b67;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h2 {
+            font-size: 23px;
+        }
+
+        .logout {
+            color: white;
+            text-decoration: none;
+            background: #d9534f;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #173b67;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+        .message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .appointment-card {
+            background: white;
+            padding: 23px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .card-top h3 {
+            color: #173b67;
+        }
+
+        .status {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .confirmed {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            color: #475569;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .details strong {
+            color: #173b67;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        button {
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .confirm-btn {
+            background: #198754;
+        }
+
+        .reject-btn {
+            background: #dc3545;
+        }
+
+        .confirm-btn:hover {
+            background: #146c43;
+        }
+
+        .reject-btn:hover {
+            background: #b02a37;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>HealthHub | Hospital Portal</h2>
+    <a href="/provider-logout" class="logout">Logout</a>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h1>Welcome, {{ provider_name }}</h1>
+        <p>Manage patient appointment requests.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <h2 style="margin-bottom: 20px;">Appointment Requests</h2>
+
+    {% if appointments %}
+
+        {% for appointment in appointments %}
+
+            <div class="appointment-card">
+
+                <div class="card-top">
+                    <h3>Appointment #{{ appointment.id }}</h3>
+
+                    <span class="status
+                        {% if appointment.status == 'Confirmed' %}confirmed
+                        {% elif appointment.status == 'Rejected' %}rejected
+                        {% endif %}">
+                        {{ appointment.status }}
+                    </span>
+                </div>
+
+                <div class="details">
+
+                    <p>
+                        <strong>Patient Name:</strong><br>
+                        {{ appointment.full_name }}
+                    </p>
+
+                    <p>
+                        <strong>Patient Email:</strong><br>
+                        {{ appointment.email }}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong><br>
+                        {{ appointment.phone }}
+                    </p>
+
+                    <p>
+                        <strong>Doctor:</strong><br>
+                        {{ appointment.doctor_name }}
+                    </p>
+
+                    <p>
+                        <strong>Specialization:</strong><br>
+                        {{ appointment.specialization }}
+                    </p>
+
+                    <p>
+                        <strong>Date:</strong><br>
+                        {{ appointment.appointment_date }}
+                    </p>
+
+                    <p>
+                        <strong>Time:</strong><br>
+                        {{ appointment.appointment_time }}
+                    </p>
+
+                    <p>
+                        <strong>Reason:</strong><br>
+                        {{ appointment.reason }}
+                    </p>
+
+                </div>
+
+                {% if appointment.status == 'Pending' %}
+
+                    <div class="actions">
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('provider_update_appointment', appointment_id=appointment.id) }}"
+                        >
+                            <input type="hidden" name="status" value="Confirmed">
+                            <button type="submit" class="confirm-btn">
+                                Confirm Appointment
+                            </button>
+                        </form>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('provider_update_appointment', appointment_id=appointment.id) }}"
+                        >
+                            <input type="hidden" name="status" value="Rejected">
+                            <button type="submit" class="reject-btn">
+                                Reject Appointment
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Appointment Requests</h3>
+            <p>New patient requests will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    HealthHub Healthcare Management Platform
+</footer>
+
+</body>
+</html>
